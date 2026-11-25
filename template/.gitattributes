@@ -1,0 +1,5 @@
+# Two writers' journal lines both survive a merge (METHOD.md "Several writers").
+JOURNAL.md merge=union
+# Hook scripts die silently on a CRLF shebang.
+*.sh text eol=lf
+*.py text eol=lf
