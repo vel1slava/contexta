@@ -5,7 +5,7 @@ This is where the method was built and run, 2026-08 to 2026-11.
 | This method | Claude Code |
 |---|---|
 | Layer 0 boot file | a `CLAUDE.md` in the parent directory of every place you work. It's auto-loaded by the parent-directory walk, so one routing table reaches every sub-directory |
-| The KB | a git repo next to it (e.g. `<root>/kb/`) |
+| The KB | a git repo next to it (e.g. `<root>/contexta/`) |
 | Pointer memory | auto-memory `~/.claude/projects/<cwd-slug>/memory/` (`MEMORY.md` index + one fact per file, frontmatter `type: user/feedback/project/reference`). **It's keyed on the launch directory**, which is why durable facts go in the KB |
 | Health skill | `~/.claude/skills/memory-health/` |
 | Weekly run | a user-level `SessionStart` hook in `~/.claude/settings.json` |
@@ -29,7 +29,7 @@ The two commands (shown as the JSON the script produces):
 ```
 
 - The first runs the full check at most weekly and appends the `stats.csv` row; the second is cheap and runs every session.
-- **Use absolute paths with forward slashes**, also on Windows (`C:/Users/sam/work/kb`). Not `~` (may not expand), and
+- **Use absolute paths with forward slashes**, also on Windows (`C:/Users/sam/work/contexta`). Not `~` (may not expand), and
   not Git Bash's `/c/Users/...` (Python can't open it).
 - `<auto-memory dir>` is `~/.claude/projects/<cwd-slug>/memory/`. If it doesn't exist yet (a new user), drop `--memory`
   and the `MEMORY.md` budget, and add them once it does.

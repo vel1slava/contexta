@@ -9,18 +9,18 @@ and `memory/YYYY-MM-DD.md` (daily logs). This method sits on top of it rather th
 | This method | OpenClaw |
 |---|---|
 | Layer 0 boot file | a short section in `AGENTS.md`: copy `BOOT-SNIPPET.md` into it |
-| The KB | `<workspace>/kb/`, copied from `template/`, `git init`-ed |
-| Pointer memory | `MEMORY.md`: one line per pointer into `kb/`, **no durable content** |
-| Raw input | `memory/YYYY-MM-DD.md` daily logs: promote anything durable into `kb/`, then leave them alone |
+| The KB | `<workspace>/contexta/`, copied from `template/`, `git init`-ed |
+| Pointer memory | `MEMORY.md`: one line per pointer into `contexta/`, **no durable content** |
+| Raw input | `memory/YYYY-MM-DD.md` daily logs: promote anything durable into `contexta/`, then leave them alone |
 | Health skill | `<workspace>/skills/memory-health/`: copy `skills/memory-health/` (SKILL.md uses `{baseDir}`) |
-| Weekly run | an OpenClaw cron job or a `HEARTBEAT.md` item that runs `python -I skills/memory-health/weekly_check.py --kb kb` and heals |
+| Weekly run | an OpenClaw cron job or a `HEARTBEAT.md` item that runs `python -I skills/memory-health/weekly_check.py --kb contexta` and heals |
 
 ## Install
 
-1. `cp -r template <workspace>/kb`, then `git init`, `git add .` and `git commit -m "kb: init"` inside it.
+1. `cp -r template <workspace>/contexta`, then `git init`, `git add .` and `git commit -m "kb: init"` inside it.
 2. `cp -r skills/memory-health <workspace>/skills/`
 3. Paste `BOOT-SNIPPET.md` into `AGENTS.md`, filling in the user's name and their few working rules.
-4. Copy `CHARTER.md` and `METHOD.md` into `<workspace>/kb/` so the agent can read them on demand (and index both).
+4. Copy `CHARTER.md` and `METHOD.md` into `<workspace>/contexta/` so the agent can read them on demand (and index both).
 5. Schedule the weekly check, e.g. a heartbeat line: "once a week, run the memory-health weekly check and heal what it finds".
 6. **Consolidate once:** have the agent read the existing `MEMORY.md` and recent daily logs, move the substance into the
    KB tiers, and shrink `MEMORY.md` to pointers. Review that diff before committing.
