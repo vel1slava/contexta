@@ -3,6 +3,10 @@
 **You are the reader.** Your user said something like *"install the memory from `<repo URL>`"*. Follow these steps in
 order. They create a KB that belongs to your user: a new local git repo. Nothing goes back to the upstream repo.
 
+**Run every step yourself.** Your runtime asks the user to approve each command or file write; that approval is
+their whole job, besides answering step 0 and the budget question in step 5. Never hand them a command to type: if a
+prompt is denied, ask why and adapt. Suggest "allow once", not a permanent permission rule.
+
 ## 0. Ask only what you can't default
 
 | Question | Default if the user doesn't care |
@@ -18,7 +22,8 @@ work/                 <- the folder above their projects
   project-a/  project-b/
 ```
 
-Ask these in one message. Everything else below has a default; don't ask about it.
+Ask these in one message. Everything else below has a default; don't ask about it, except the byte budgets in step 5,
+which need sizes you can only measure then.
 
 ## 1. Get the source, read-only
 
@@ -60,12 +65,19 @@ install, not the checker.
 
 ## 5. Schedule the checks
 
-Follow your adapter: [adapters/claude-code.md](adapters/claude-code.md) (SessionStart hooks, merged into the existing
+**First, agree the byte budgets.** Each always-loaded file gets one: the boot file, and your runtime's native memory
+index if it has one and it already exists. Measure each, and propose its size plus 1,000 B, rounded up to the next 500
+(1,672 B → **3000**; 6,541 B → **8000**). Tell the user in one sentence why: every session pays for these files, and
+the budget is the alarm for when they grow. Ask them to confirm or pick other numbers, in one message. Never start
+them over budget: a first-day finding pushes step 6 before they chose it. A native index that doesn't exist yet gets
+no budget now; propose one the same way once it does.
+
+Then follow your adapter: [adapters/claude-code.md](adapters/claude-code.md) (SessionStart hooks, merged into the existing
 settings by `add_hooks.py`, never by hand) or
 [adapters/openclaw.md](adapters/openclaw.md) (heartbeat or cron). Two runs: budgets + journal **every session**
 (cheap, silent when clean) and the full check **weekly**. Pass the weekly run the same `--budget` paths: it also appends
 the measured row to `<KB>/stats.csv` (`METHOD.md` "Stats"), and without them `hot_bytes` stays empty. **Run each hook
-command once by hand** (0 findings expected), then commit the new `stats.csv` as `kb: stats <date>`; later rows go in
+command once yourself** (0 findings expected), then commit the new `stats.csv` as `kb: stats <date>`; later rows go in
 with the next heal commit.
 
 **No adapter for your runtime?** Map the five roles yourself: always-loaded boot file, KB location, native (pointer)
@@ -82,7 +94,7 @@ before committing**. Never move credentials; list them in `files-inventory.md` a
 
 Delete the temporary clone. Tell the user in about three lines:
 - where the KB is, and which file got the snippet (with the backup's name);
-- what runs every session and what runs weekly;
+- what runs every session and what runs weekly, with the budgets agreed in step 5;
 - **how to undo it:** delete `<KB>`, remove the snippet section (or restore the backup), remove the hooks, and delete
   the skill folder (it also holds the weekly runner's `.last_weekly_run` stamp).
 
