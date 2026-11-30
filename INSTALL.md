@@ -11,14 +11,14 @@ prompt is denied, ask why and adapt. Suggest "allow once", not a permanent permi
 
 | Question | Default if the user doesn't care |
 |---|---|
-| Where should the KB live? | `contexta/` in the same folder as the boot file (tree below) |
+| Where should the KB live? | `kb/` in the same folder as the boot file (tree below) |
 | Which always-loaded file gets the boot snippet? | Claude Code: the `CLAUDE.md` in the folder **above** their projects (create it if missing); OpenClaw: `AGENTS.md` |
 | What's their name, and how do they like answers? | keep the snippet's two default rules; a stated preference replaces the first rule |
 
 ```
 work/                 <- the folder above their projects
   CLAUDE.md           <- boot file: auto-loaded in every session under work/; the snippet goes at its end
-  contexta/           <- the KB, a git repo of its own
+  kb/                 <- the KB, a git repo of its own
   project-a/  project-b/
 ```
 

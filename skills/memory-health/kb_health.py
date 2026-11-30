@@ -180,7 +180,7 @@ def memory_drift(kb, memory, index_name):
     if memory is None or not memory.exists():
         return
     index = (memory / index_name).read_text(encoding="utf-8") if (memory / index_name).exists() else ""
-    # Pointers name the KB by its folder ("contexta/topics/x.md", or "kb/..." in older installs).
+    # Pointers name the KB by its folder ("kb/topics/x.md" by default, or whatever folder the user chose).
     kb_path = re.compile(re.escape(kb.resolve().name) + r"[\\/]([\w./\\-]+\.md)")
     for path in sorted(memory.glob("*.md")):
         if path.name == index_name:
