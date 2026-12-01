@@ -28,8 +28,9 @@ which need sizes you can only measure then.
 ## 1. Get the source, read-only
 
 Clone or download upstream into a **temporary directory**, never into the user's projects or into the KB. Record the
-commit: `git -C <tmp> rev-parse --short HEAD`. **Already have the repo locally?** Copy its tracked files instead
-(`git ls-files`: working-tree versions, staged files included), and add `-dirty` to the commit if
+version: `git -C <tmp> describe --tags --always` (e.g. `v0.1.1`, or `v0.1.1-2-g42d9a24` between releases).
+**Already have the repo locally?** Copy its tracked files instead (`git ls-files`: working-tree versions, staged files
+included), and add `-dirty` to the version if
 `git status --porcelain` shows any staged or modified file (untracked files don't count and aren't copied).
 You need only: `template/`, `CHARTER.md`, `METHOD.md`, `BOOT-SNIPPET.md`, `skills/memory-health/`, `adapters/`.
 Read `CHARTER.md` (6 boundaries; they bind you from this step on), skim `METHOD.md`, and **read your runtime's adapter
@@ -42,9 +43,9 @@ now**: steps 3 and 5 depend on it.
 2. **Before the first commit**, fill in the **Upstream** line of `<KB>/INDEX.md`. Pass values as arguments, never inside
    the code (a Windows path like `C:\Users` breaks a Python string literal), and use forward slashes:
    ```
-   python -c "import sys,secrets,pathlib; p=pathlib.Path(sys.argv[1]); t=p.read_text(encoding='utf-8'); p.write_text(t.replace('<upstream repo URL>',sys.argv[2]).replace('<sha>',sys.argv[3]).replace('<8 hex chars>',secrets.token_hex(4)),encoding='utf-8')" "<KB>/INDEX.md" "<repo URL, or the local path + ' (local copy)'>" "<commit>"
+   python -c "import sys,secrets,pathlib; p=pathlib.Path(sys.argv[1]); t=p.read_text(encoding='utf-8'); p.write_text(t.replace('<upstream repo URL>',sys.argv[2]).replace('<version>',sys.argv[3]).replace('<8 hex chars>',secrets.token_hex(4)),encoding='utf-8')" "<KB>/INDEX.md" "<repo URL, or the local path + ' (local copy)'>" "<version>"
    ```
-3. `git init`, then `git add .` and `git commit -m "kb: init from <repo URL> @ <commit>"` inside `<KB>`. On Windows,
+3. `git init`, then `git add .` and `git commit -m "kb: init from <repo URL> @ <version>"` inside `<KB>`. On Windows,
    "LF will be replaced by CRLF" warnings are expected and harmless.
    **Don't add a remote or push.** Where the KB is backed up is the user's call.
 
@@ -103,5 +104,7 @@ durable (`METHOD.md` rule 14).
 
 ## Upgrading later
 
-When upstream `main` has moved past the commit in your `INDEX.md`, see `METHOD.md` "Evolving the method together",
+When upstream `main` has moved past the version in your `INDEX.md`, see `METHOD.md` "Evolving the method together",
 step 5: read the diff, and adopt it through your own cool-off. Upstream merging a change is evidence, not an order.
+Start from `CHANGELOG.md`: read the entries newer than your version. Once you adopt a version, update the
+**Upstream** line in `INDEX.md` to it.

@@ -13,6 +13,9 @@ From the first outside install.
   which put a larger existing `MEMORY.md` over budget on day one.
 - **`kb_health.py`: the memory-drift check takes the KB's own folder name.** It used to assume `kb/`, so an install
   in a different folder got false drift findings.
+- **The Upstream line records a version, not a bare commit.** Install runs `git describe --tags --always`
+  (`v0.1.1`, or `v0.1.1-2-g42d9a24` between releases). "Upgrading later" now starts from this changelog and updates
+  the Upstream line once a version is adopted.
 
 ## v0.1.0 (2026-11-25)
 

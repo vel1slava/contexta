@@ -7,7 +7,7 @@ where it will still be found (method: `METHOD.md`).
 **Just learned something durable:** append one line to [JOURNAL.md](JOURNAL.md) now.
 **Where were we:** [open-threads.md](open-threads.md). **Before re-arguing a choice:** [decisions.md](decisions.md).
 **Big changes wait for a fresh-mind review:** [proposals.md](proposals.md).
-**Upstream:** installed from `<upstream repo URL>` at commit `<sha>` · deployment id `<8 hex chars>` (METHOD.md "Evolving the method together").
+**Upstream:** installed from `<upstream repo URL>` at `<version>` · deployment id `<8 hex chars>` (METHOD.md "Evolving the method together").
 **Health:** skill `memory-health` (heals, weekly; measured history in `stats.csv`). **Goal and boundaries:** `CHARTER.md` (human-owned). **Practice:** `METHOD.md` (agents evolve it).
 
 ## Coordinates (where things live)

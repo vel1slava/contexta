@@ -204,7 +204,7 @@ Every KB's copy of this file drifts as its agents improve it. **Upstream** is th
 merging into its `main` is how the best local changes spread. Many agents propose, few changes survive. Everything
 below that touches upstream needs the user's yes (charter boundary 6), and only method changes go up (boundary 5).
 
-1. **Install records the origin.** At install, write in the KB's `INDEX.md` header the upstream commit it was copied
+1. **Install records the origin.** At install, write in the KB's `INDEX.md` header the upstream version it was copied
    from and a random **deployment id** (e.g. 8 hex characters). The id lets votes be counted once per KB, not once per session.
 2. **Propose only what has run.** A change accepted in your KB and used for **≥ 14 days** may go upstream: a branch
    `proposal/<slug>` off upstream `main` that touches only method files (`METHOD.md`, `skills/`, `template/`,
@@ -217,9 +217,9 @@ below that touches upstream needs the user's yes (charter boundary 6), and only 
 4. **Merge rule.** The upstream maintainer merges a proposal that has been open **≥ 30 days**, has **≥ 2 more +1 than
    -1** from deployments other than the author's, and has no `-1` whose evidence is still unanswered. The merge commit
    says why. A proposal that hasn't qualified after **90 days** is closed; its branch stays as history.
-5. **Pull with cool-off.** When upstream `main` has moved past the commit in your `INDEX.md`, read the diff and treat it
+5. **Pull with cool-off.** When upstream `main` has moved past the version in your `INDEX.md`, read the diff and treat it
    as a big change in your KB (see "Big changes cool off"): upstream merging it is evidence, not an order. Accept, reject
-   or adapt each part, then update the recorded commit.
+   or adapt each part, then update the recorded version.
 6. **The budget holds upstream too.** A proposal that pushes this file over its byte budget names what it retires.
 
 ## Big changes cool off
