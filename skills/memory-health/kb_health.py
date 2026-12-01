@@ -31,7 +31,6 @@ DATE = re.compile(r"20\d\d-\d\d-\d\d")
 VERIFIED = re.compile(r"verified (20\d\d-\d\d-\d\d)", re.IGNORECASE)
 MARKER = re.compile(r"RESUME HERE|in progress|paused|parked", re.IGNORECASE)
 JOURNAL_LINE = re.compile(r"20\d\d-\d\d-\d\d [\w.-]+ (FACT|DECIDED|PROPOSED|OPEN|CORRECTS:[\w-]+) [\w-]+ :: .+ (->|→) .+$")
-KB_PATH_IN_MEMORY = re.compile(r"kb[\\/]([\w./\\-]+\.md)")
 
 
 def md_files(kb):
@@ -181,15 +180,17 @@ def memory_drift(kb, memory, index_name):
     if memory is None or not memory.exists():
         return
     index = (memory / index_name).read_text(encoding="utf-8") if (memory / index_name).exists() else ""
+    # Pointers name the KB by its folder ("kb/topics/x.md" by default, or whatever folder the user chose).
+    kb_path = re.compile(re.escape(kb.resolve().name) + r"[\\/]([\w./\\-]+\.md)")
     for path in sorted(memory.glob("*.md")):
         if path.name == index_name:
             continue
         if path.name not in index:
             yield f"memory/{path.name} has no line in {index_name}"
-        for target in KB_PATH_IN_MEMORY.findall(path.read_text(encoding="utf-8")):
+        for target in kb_path.findall(path.read_text(encoding="utf-8")):
             relative = re.sub(r"/+", "/", target.replace("\\", "/")).lstrip("/")
             if not (kb / relative).exists():
-                yield f"memory/{path.name} points to missing kb/{target}"
+                yield f"memory/{path.name} points to missing {kb.resolve().name}/{target}"
     for target in re.findall(r"\]\(([^)]+\.md)\)", index):
         if not (memory / target).exists():
             yield f"{index_name} points to missing memory/{target}"

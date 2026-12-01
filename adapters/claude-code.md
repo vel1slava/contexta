@@ -22,9 +22,9 @@ The two commands (shown as the JSON the script produces):
 ```json
 "hooks": { "SessionStart": [ { "hooks": [
   { "type": "command", "timeout": 60,
-    "command": "python -I <skills>/memory-health/weekly_check.py --format claude-hook --kb <KB> --memory <auto-memory dir> --budget <boot file>=<bytes> --budget <auto-memory dir>/MEMORY.md=5500 2>/dev/null || true" },
+    "command": "python -I <skills>/memory-health/weekly_check.py --format claude-hook --kb <KB> --memory <auto-memory dir> --budget <boot file>=<bytes> --budget <auto-memory dir>/MEMORY.md=<memory bytes> 2>/dev/null || true" },
   { "type": "command", "timeout": 20,
-    "command": "python -I <skills>/memory-health/kb_health.py --kb <KB> --only budgets,journal --budget <boot file>=<bytes> --budget <auto-memory dir>/MEMORY.md=5500 2>/dev/null || true" }
+    "command": "python -I <skills>/memory-health/kb_health.py --kb <KB> --only budgets,journal --budget <boot file>=<bytes> --budget <auto-memory dir>/MEMORY.md=<memory bytes> 2>/dev/null || true" }
 ] } ] }
 ```
 
@@ -33,9 +33,11 @@ The two commands (shown as the JSON the script produces):
   not Git Bash's `/c/Users/...` (Python can't open it).
 - `<auto-memory dir>` is `~/.claude/projects/<cwd-slug>/memory/`. If it doesn't exist yet (a new user), drop `--memory`
   and the `MEMORY.md` budget, and add them once it does.
-- `<bytes>` for the boot file: its size after the snippet went in, plus 1,000, rounded up to the next 500
-  (e.g. 1,672 B → 2,672 → **3000**).
-- **Run each command once by hand** to check it: both should report 0 findings, and the weekly one creates
+- `<bytes>` (boot file, measured after the snippet went in) and `<memory bytes>` (`MEMORY.md`): the values the user
+  confirmed in INSTALL step 5 (size + 1,000, rounded up to the next 500, unless they chose otherwise).
+- **Run `add_hooks.py` yourself**; Claude Code shows a permission prompt for it, and the user approves. Don't hand them
+  the command: these lines are long, and a pasted line break or curly quote breaks them.
+- **Run each command once yourself** to check it: both should report 0 findings, and the weekly one creates
   `<KB>/stats.csv`. Commit that as `kb: stats <date>`.
 
 ## Traps seen in practice
